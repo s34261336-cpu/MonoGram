@@ -2928,8 +2928,8 @@ function GiftShopPage() {
                 onClick={() => setHideGiftName(value => !value)}
               ><span/></button>
             </div>
-            <p>Вы можете скрыть своё имя и сообщение от всех, кто просматривает Ваш профиль.</p>
           </div>
+          <p className="gift-purchase-privacy-description">Вы можете скрыть своё имя и сообщение от всех, кто просматривает Ваш профиль.</p>
           {purchaseError && <p className="gift-purchase-error" role="alert">{purchaseError}</p>}
           <button type="button" className="gift-purchase-buy" disabled={purchaseGift.isPending} onClick={() => void buyGift(selectedGift)}>
             <span>{purchaseGift.isPending ? 'Покупаем…' : 'Купить подарок за'}</span>
