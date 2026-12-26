@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs><linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7eb3"/><stop offset="1" stop-color="#b91465"/></linearGradient></defs>
+  <ellipse cx="160" cy="278" rx="102" ry="16" fill="#000" opacity=".14"/>
+  <path d="M160 242c-20-48-18-92 0-136M160 242c-56-30-78-64-74-108M160 242c55-30 78-64 74-108" fill="none" stroke="#3fa36b" stroke-width="14" stroke-linecap="round"/>
+  <path d="M112 190c-34-10-46-30-38-46 32 1 45 18 38 46zM208 190c34-10 46-30 38-46-32 1-45 18-38 46z" fill="#65bd83"/>
+  <g fill="url(#petal)" stroke="#9f174f" stroke-width="5">
+    <circle cx="160" cy="86" r="42"/><circle cx="120" cy="118" r="42"/><circle cx="200" cy="118" r="42"/><circle cx="112" cy="168" r="42"/><circle cx="208" cy="168" r="42"/>
+  </g>
+  <g fill="#ffd54a" stroke="#d49b00" stroke-width="4">
+    <circle cx="160" cy="132" r="28"/><circle cx="112" cy="168" r="28"/><circle cx="208" cy="168" r="28"/>
+  </g>
+</svg>

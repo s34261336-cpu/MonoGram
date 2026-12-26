@@ -1648,52 +1648,19 @@ function ChatWorkspace() {
     {giftView && <div className="gift-view-backdrop" role="presentation" onPointerDown={event => {
       if (event.target === event.currentTarget) setGiftView(null);
     }}>
-      <section className="gift-view-screen" role="dialog" aria-modal="true" aria-label="Подарок себе">
-        <header className="gift-view-header">
-          <h1>Подарок себе</h1>
-        </header>
-
-        <main className="gift-view-content">
-          <div className="gift-view-purchase">
-            <span>Вы купили подарок стоимостью</span>
-            <span><b>{giftView.price} звёзд</b><time>{clock(giftView.acquiredAt)}</time></span>
-          </div>
-
-          <article className="gift-view-card">
-            <GiftAsset gift={giftView} className="gift-view-card__asset"/>
-            <h2>Сохранённый подарок</h2>
-            <p>Подарок можно добавить в профиль.</p>
-            <button type="button" onClick={() => setGiftView(null)}>Посмотреть</button>
-          </article>
-
-          <div className="gift-view-composer" aria-label="Ваше сообщение">
-            <span>Ваше сообщение</span>
-            <button type="button" aria-label="Добавить смайлик"><span>☺</span></button>
-          </div>
-
-          <div className="gift-view-privacy">
-            <div className="gift-view-privacy__heading">
-              <span>Скрыть мое имя</span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={!giftView.visibleInProfile}
-                className={`gift-view-privacy__switch ${!giftView.visibleInProfile ? 'is-on' : ''}`}
-                onClick={() => {
-                  toggleGiftVisibility.mutate({ inventoryId: giftView.inventoryId, visible: !giftView.visibleInProfile });
-                  setGiftView(current => current ? { ...current, visibleInProfile: !current.visibleInProfile } : null);
-                }}
-              ><span/></button>
-            </div>
-            <p>Вы можете скрыть своё имя и сообщение от всех, кто просматривает Ваш профиль.</p>
-          </div>
-
-          <button type="button" className="gift-view-buy" onClick={() => setGiftView(null)}>
-            <span>Купить подарок за</span>
-            <Star size={24} fill="currentColor"/>
-            <b>{giftView.price}</b>
-          </button>
-        </main>
+      <section className="gift-view-sheet" role="dialog" aria-modal="true" aria-label="Сохранённый подарок">
+        <GiftAsset gift={giftView}/>
+        <div className="gift-view-purchase">
+          <span>Вы купили подарок стоимостью</span>
+          <span><b>{giftView.price} звёзд</b><time>{clock(giftView.acquiredAt)}</time></span>
+        </div>
+        <h2>Сохранённый подарок</h2>
+        <span>{formatDistanceToNow(new Date(giftView.acquiredAt), { addSuffix: true, locale: ru })} · {giftView.price} звёзд</span>
+        <p>Подарок виден в профиле. <button type="button" onClick={() => {
+          toggleGiftVisibility.mutate({ inventoryId: giftView.inventoryId, visible: !giftView.visibleInProfile });
+          setGiftView(current => current ? { ...current, visibleInProfile: !current.visibleInProfile } : null);
+        }}>{giftView.visibleInProfile ? 'Скрыть' : 'Показать'}</button></p>
+        <button type="button" className="primary-button" onClick={() => setGiftView(null)}>ОК</button>
       </section>
     </div>}
     {forwardTarget && typeof document !== 'undefined' && createPortal(
@@ -2859,6 +2826,7 @@ function GiftShopPage() {
   const sendGift = useSendGift(user?.id || '');
   const [category, setCategory] = useState<'all' | 'collectible'>('all');
   const [selectedGift, setSelectedGift] = useState<GiftData | null>(null);
+  const [hideGiftName, setHideGiftName] = useState(false);
   const [purchaseError, setPurchaseError] = useState('');
   const [starBurst, setStarBurst] = useState(false);
   const visibleGifts = (giftsQuery.data ?? []).filter(gift => (
@@ -2937,19 +2905,45 @@ function GiftShopPage() {
           </section>
         : <p className="gift-shop__empty">В этой категории пока нет подарков.</p>}
     </div>
-    {selectedGift && <div className="gift-sheet-backdrop" role="presentation" onPointerDown={event => {
+    {selectedGift && <div className="gift-purchase-backdrop" role="presentation" onPointerDown={event => {
       if (event.target === event.currentTarget) setSelectedGift(null);
     }}>
-      <section className="gift-sheet glass-card" role="dialog" aria-modal="true" aria-label={selectedGift.title}>
-        <GiftAsset gift={selectedGift} className="gift-sheet__asset"/>
-        <h2>{selectedGift.title}</h2>
-        <span className="gift-sheet__price"><Star size={22} fill="currentColor"/>{selectedGift.price}</span>
-        {purchaseError && <p className="form-error" role="alert">{purchaseError}</p>}
-        <div className="gift-sheet__actions">
-          <button type="button" className="primary-button" disabled={purchaseGift.isPending} onClick={() => void buyGift(selectedGift)}>
-            {purchaseGift.isPending ? 'Покупаем…' : 'Купить'}
+      <section className="gift-purchase-screen" role="dialog" aria-modal="true" aria-label={`Покупка подарка ${selectedGift.title}`}>
+        <header className="gift-purchase-header"><h1>Подарок себе</h1></header>
+        <main className="gift-purchase-content">
+          <div className="gift-purchase-summary">
+            <span>Подарок стоимостью</span>
+            <span><b>{selectedGift.price} звёзд</b></span>
+          </div>
+          <article className="gift-purchase-card">
+            <GiftAsset gift={selectedGift} className="gift-purchase-card__asset"/>
+            <h2>Сохранённый подарок</h2>
+            <p>Подарок можно добавить в профиль.</p>
+          </article>
+          <div className="gift-purchase-composer" aria-label="Ваше сообщение">
+            <span>Ваше сообщение</span>
+            <button type="button" aria-label="Добавить смайлик">☺</button>
+          </div>
+          <div className="gift-purchase-privacy">
+            <div className="gift-purchase-privacy__heading">
+              <span>Скрыть мое имя</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={hideGiftName}
+                className={`gift-purchase-privacy__switch ${hideGiftName ? 'is-on' : ''}`}
+                onClick={() => setHideGiftName(value => !value)}
+              ><span/></button>
+            </div>
+            <p>Вы можете скрыть своё имя и сообщение от всех, кто просматривает Ваш профиль.</p>
+          </div>
+          {purchaseError && <p className="gift-purchase-error" role="alert">{purchaseError}</p>}
+          <button type="button" className="gift-purchase-buy" disabled={purchaseGift.isPending} onClick={() => void buyGift(selectedGift)}>
+            <span>{purchaseGift.isPending ? 'Покупаем…' : 'Купить подарок за'}</span>
+            {!purchaseGift.isPending && <Star size={24} fill="currentColor"/>}
+            {!purchaseGift.isPending && <b>{selectedGift.price}</b>}
           </button>
-        </div>
+        </main>
       </section>
     </div>}
     {starBurst && <div className="gift-star-burst" aria-hidden="true">{[0,1,2,3,4,5].map(index => <Star key={index} style={{ '--star-index': index } as CSSProperties}/>)}</div>}
