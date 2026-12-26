@@ -2919,7 +2919,7 @@ function GiftShopPage() {
           </div>
           <div className="gift-purchase-privacy">
             <div className="gift-purchase-privacy__heading">
-              <span>Скрыть мое имя</span>
+              <span>Скрыть моё имя</span>
               <button
                 type="button"
                 role="switch"
