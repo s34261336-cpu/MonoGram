@@ -2910,16 +2910,20 @@ function GiftShopPage() {
         role="dialog"
         aria-modal="true"
         aria-label={`Покупка подарка ${selectedGift.title}`}
-        style={{ background: chatWallpaperOptions.find(option => option.value === preferences.chatWallpaper)?.previewBackground }}
       >
         <header className="gift-purchase-header"><h1>Подарок себе</h1></header>
         <main className="gift-purchase-content">
-          <article className="gift-purchase-card">
-            <GiftAsset gift={selectedGift} className="gift-purchase-card__asset"/>
-            <h2>Сохранённый подарок</h2>
-            <p>Подарок можно добавить в профиль.</p>
-            <button type="button" className="gift-purchase-card__view" onClick={() => setSelectedGift(null)}>Посмотреть</button>
-          </article>
+          <div
+            className="gift-purchase-wallpaper-area"
+            style={{ background: chatWallpaperOptions.find(option => option.value === preferences.chatWallpaper)?.previewBackground }}
+          >
+            <article className="gift-purchase-card">
+              <GiftAsset gift={selectedGift} className="gift-purchase-card__asset"/>
+              <h2>Сохранённый подарок</h2>
+              <p>Подарок можно добавить в профиль.</p>
+              <button type="button" className="gift-purchase-card__view" onClick={() => setSelectedGift(null)}>Посмотреть</button>
+            </article>
+          </div>
           <div className="gift-purchase-composer" aria-label="Ваше сообщение">
             <span>Ваше сообщение</span>
             <button type="button" aria-label="Добавить смайлик">☺</button>
