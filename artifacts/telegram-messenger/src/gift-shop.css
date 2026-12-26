@@ -1017,18 +1017,18 @@
   }
 
   .gift-purchase-privacy__switch {
-    width: 64px;
-    height: 34px;
+    width: 56px;
+    height: 30px;
     padding: 4px;
   }
 
   .gift-purchase-privacy__switch span {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
   }
 
   .gift-purchase-privacy__switch.is-on span {
-    transform: translateX(30px);
+    transform: translateX(26px);
   }
 
   .gift-purchase-privacy p {
