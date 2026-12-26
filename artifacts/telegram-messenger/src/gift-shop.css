@@ -931,7 +931,7 @@
   }
 
   .gift-purchase-header h1 {
-    font-size: 38px;
+    font-size: 34px;
     white-space: nowrap;
   }
 
@@ -981,7 +981,7 @@
   }
 
   .gift-purchase-composer {
-    width: 84%;
+    width: 78%;
     height: 60px;
     min-height: 60px;
     max-height: none;
@@ -1010,18 +1010,18 @@
   }
 
   .gift-purchase-privacy__switch {
-    width: 82px;
-    height: 44px;
-    padding: 6px;
+    width: 72px;
+    height: 38px;
+    padding: 5px;
   }
 
   .gift-purchase-privacy__switch span {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
   }
 
   .gift-purchase-privacy__switch.is-on span {
-    transform: translateX(38px);
+    transform: translateX(34px);
   }
 
   .gift-purchase-privacy p {
@@ -1037,7 +1037,7 @@
     min-height: 60px;
     max-height: none;
     margin: 0;
-    font-size: 22px;
+    font-size: 19px;
   }
 
   .gift-purchase-buy svg {
