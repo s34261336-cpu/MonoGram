@@ -796,6 +796,13 @@
   font-size: 24px;
 }
 
+.gift-purchase-summary time {
+  margin-left: 14px;
+  color: rgba(255, 255, 255, .72);
+  font-size: 18px;
+  font-weight: 400;
+}
+
 .gift-purchase-card {
   width: min(78%, 520px);
   min-height: 360px;
@@ -958,7 +965,9 @@
 
   .gift-purchase-screen {
     width: 100%;
+    height: 92dvh;
     max-height: 92dvh;
+    overflow: hidden;
     border-right: 0;
     border-bottom: 0;
     border-left: 0;
@@ -966,29 +975,30 @@
   }
 
   .gift-purchase-header {
-    height: 96px;
-    padding: calc(env(safe-area-inset-top, 0px) + 16px) 24px 14px;
+    height: 56px;
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) 24px 8px;
     border-radius: 31px 31px 0 0;
   }
 
-  .gift-purchase-header h1 { font-size: 34px; }
-  .gift-purchase-content { width: calc(100% - 24px); padding: 14px 0 16px; }
-  .gift-purchase-summary { min-height: 82px; padding: 12px 16px; border-radius: 18px; font-size: 21px; }
-  .gift-purchase-summary b { font-size: 21px; }
-  .gift-purchase-card { width: calc(100% - 36px); min-height: 360px; margin: 22px 0 18px; padding: 18px 20px 16px; border-radius: 30px; }
-  .gift-purchase-card__asset { width: 180px; height: 180px; }
-  .gift-purchase-card h2 { font-size: 28px; }
-  .gift-purchase-card p { margin: 8px 0 0; font-size: 20px; }
-  .gift-purchase-composer { min-height: 72px; padding: 7px 10px 7px 22px; font-size: 20px; }
-  .gift-purchase-composer button { width: 58px; height: 58px; }
-  .gift-purchase-privacy { min-height: 128px; padding: 18px 20px 16px; }
-  .gift-purchase-privacy__heading { font-size: 24px; }
-  .gift-purchase-privacy__switch { width: 82px; height: 44px; }
-  .gift-purchase-privacy__switch span { width: 32px; height: 32px; }
-  .gift-purchase-privacy__switch.is-on span { transform: translateX(38px); }
-  .gift-purchase-privacy p { max-width: 100%; font-size: 18px; }
-  .gift-purchase-buy { min-height: 76px; font-size: 26px; }
-  .gift-purchase-buy svg { width: 30px; height: 30px; }
+  .gift-purchase-header h1 { font-size: 30px; }
+  .gift-purchase-content { width: calc(100% - 24px); height: calc(92dvh - 56px); justify-content: space-between; gap: 8px; padding: 10px 0 8px; }
+  .gift-purchase-summary { min-height: 58px; padding: 8px 12px; border-radius: 18px; font-size: 18px; }
+  .gift-purchase-summary b { font-size: 18px; }
+  .gift-purchase-summary time { margin-left: 8px; font-size: 14px; }
+  .gift-purchase-card { width: calc(100% - 48px); min-height: 0; height: min(42dvh, 270px); margin: 0; padding: 14px 18px 12px; border-radius: 28px; }
+  .gift-purchase-card__asset { width: min(42%, 150px); height: min(42%, 150px); }
+  .gift-purchase-card h2 { font-size: 21px; }
+  .gift-purchase-card p { margin: 4px 0 0; font-size: 16px; }
+  .gift-purchase-composer { min-height: 58px; flex: 0 0 58px; padding: 6px 8px 6px 18px; font-size: 16px; }
+  .gift-purchase-composer button { width: 46px; height: 46px; font-size: 30px; }
+  .gift-purchase-privacy { min-height: 0; height: 96px; margin-top: 0; padding: 14px 18px 12px; }
+  .gift-purchase-privacy__heading { font-size: 18px; }
+  .gift-purchase-privacy__switch { width: 64px; height: 36px; padding: 5px; }
+  .gift-purchase-privacy__switch span { width: 26px; height: 26px; }
+  .gift-purchase-privacy__switch.is-on span { transform: translateX(28px); }
+  .gift-purchase-privacy p { max-width: 100%; margin-top: 10px; font-size: 14px; }
+  .gift-purchase-buy { min-height: 58px; flex: 0 0 58px; margin-top: 0; font-size: 22px; }
+  .gift-purchase-buy svg { width: 24px; height: 24px; }
 }
 
 .message-row.mine .message-bubble--gift {
