@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 0 360 300" fill="none">
+  <defs>
+    <g id="rabbit" stroke="#617b65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#d9e3cb" d="M15 22C12 12 12 3 15 2c5-1 8 11 8 19m4 1c0-12 3-20 7-19s2 14-1 22"/>
+      <path fill="#f4ead4" d="M9 29c0-9 7-15 16-15s17 6 17 15-8 16-17 16S9 38 9 29Z"/>
+      <circle cx="19" cy="29" r="1.5" fill="#617b65" stroke="none"/>
+      <circle cx="32" cy="29" r="1.5" fill="#617b65" stroke="none"/>
+      <path d="m23 34 3 2 3-2m-3 2v3m0 0-3 2m3-2 3 2"/>
+    </g>
+    <g id="owl" stroke="#617b65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#d8e0c8" d="m7 17 3-12 10 8m20 4L37 5l-10 8"/>
+      <path fill="#e8d8b7" d="M8 21c0-11 7-17 17-17s17 6 17 17v13c0 8-8 13-17 13S8 42 8 34V21Z"/>
+      <circle cx="18" cy="23" r="7" fill="#f7f1df"/><circle cx="32" cy="23" r="7" fill="#f7f1df"/>
+      <circle cx="19" cy="23" r="2.5" fill="#617b65"/><circle cx="31" cy="23" r="2.5" fill="#617b65"/>
+      <path fill="#d69b6a" d="m25 27-3 4h6l-3-4Z"/>
+      <path d="M18 36c4 3 10 3 14 0"/>
+    </g>
+    <g id="fox" stroke="#617b65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#d89164" d="m8 17 5-15 12 10L37 2l5 15v13c0 10-8 16-17 16S8 40 8 30V17Z"/>
+      <path fill="#f5ebd8" d="M10 29c5 0 9 2 15 8 6-6 10-8 15-8-2 9-8 15-15 15s-13-6-15-15Z"/>
+      <circle cx="18" cy="25" r="1.5" fill="#617b65"/><circle cx="32" cy="25" r="1.5" fill="#617b65"/>
+      <path fill="#617b65" d="M23 34h4l-2 3-2-3Z"/>
+    </g>
+    <g id="bear" stroke="#617b65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="7" fill="#c5a98b"/><circle cx="38" cy="12" r="7" fill="#c5a98b"/>
+      <path fill="#d8c3a6" d="M5 25c0-12 8-19 20-19s20 7 20 19-8 21-20 21S5 37 5 25Z"/>
+      <ellipse cx="25" cy="31" rx="10" ry="7" fill="#f2e8d7"/>
+      <circle cx="17" cy="23" r="1.6" fill="#617b65"/><circle cx="33" cy="23" r="1.6" fill="#617b65"/>
+      <ellipse cx="25" cy="29" rx="2.5" ry="2" fill="#617b65"/>
+      <path d="M25 31v3m0 0-3 2m3-2 3 2"/>
+    </g>
+    <g id="moose" stroke="#617b65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 16 15 5 7 3m8 2L8 12m21 2 5-10 8-2m-8 4 7 7"/>
+      <path fill="#c9b99a" d="M12 22c0-8 6-13 14-13s14 5 14 13v12c0 8-6 12-14 12s-14-4-14-12V22Z"/>
+      <path fill="#e6d8bd" d="M14 30c4-2 7-2 12-2s8 0 12 2v7c0 5-5 8-12 8s-12-3-12-8v-7Z"/>
+      <circle cx="19" cy="23" r="1.5" fill="#617b65"/><circle cx="33" cy="23" r="1.5" fill="#617b65"/>
+      <ellipse cx="26" cy="34" rx="3" ry="2" fill="#617b65"/>
+    </g>
+    <g id="frog" stroke="#617b65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#b9d1a5" d="M7 27c0-9 8-15 19-15s19 6 19 15v8c0 7-8 11-19 11S7 42 7 35v-8Z"/>
+      <circle cx="16" cy="17" r="8" fill="#c9dcaf"/><circle cx="36" cy="17" r="8" fill="#c9dcaf"/>
+      <circle cx="17" cy="17" r="2.5" fill="#617b65"/><circle cx="35" cy="17" r="2.5" fill="#617b65"/>
+      <path d="M17 33c5 5 14 5 19 0"/>
+      <circle cx="14" cy="29" r="1" fill="#617b65" stroke="none"/><circle cx="38" cy="29" r="1" fill="#617b65" stroke="none"/>
+    </g>
+    <g id="leaf" stroke="#71876a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#d4e0c5" d="M4 27C7 10 20 3 37 4 36 21 28 35 11 37L4 27Z"/>
+      <path d="M7 34 31 9m-13 13-1-10m6 4 10-1m-18 14-7-2"/>
+    </g>
+    <g id="star" fill="#d5a968">
+      <path d="m8 0 2.2 5.8L16 8l-5.8 2.2L8 16l-2.2-5.8L0 8l5.8-2.2L8 0Z"/>
+    </g>
+  </defs>
+  <use href="#rabbit" x="20" y="16" width="42" height="46"/>
+  <use href="#leaf" x="119" y="23" width="29" height="32"/>
+  <use href="#owl" x="202" y="13" width="43" height="47"/>
+  <use href="#star" x="313" y="36" width="12" height="12"/>
+  <use href="#fox" x="59" y="98" width="43" height="46"/>
+  <use href="#bear" x="161" y="99" width="43" height="45"/>
+  <use href="#frog" x="276" y="99" width="43" height="45"/>
+  <use href="#leaf" x="7" y="190" width="30" height="33" transform="rotate(-25 22 206)"/>
+  <use href="#moose" x="105" y="191" width="48" height="50"/>
+  <use href="#star" x="224" y="205" width="11" height="11"/>
+  <use href="#rabbit" x="302" y="217" width="39" height="43"/>
+  <use href="#leaf" x="214" y="263" width="27" height="29" transform="rotate(22 227 277)"/>
+  <use href="#star" x="76" y="258" width="9" height="9"/>
+</svg>
