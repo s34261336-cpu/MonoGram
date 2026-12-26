@@ -965,7 +965,8 @@
 
   .gift-purchase-card h2 {
     margin-top: 4px;
-    font-size: 20px;
+    font-size: clamp(14px, 4.6vw, 20px);
+    white-space: nowrap;
   }
 
   .gift-purchase-card p {

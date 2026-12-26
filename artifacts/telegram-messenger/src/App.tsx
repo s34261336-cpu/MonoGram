@@ -2815,6 +2815,7 @@ function GiftShopPage() {
   const { user } = useAuth();
   const [, setPath] = useLocation();
   const { recipientId } = useParams<{ recipientId?: string }>();
+  const { preferences } = useUserPreferences(user?.id || '');
   const profileQuery = useProfile(recipientId || user?.id || '');
   const walletQuery = useWallet(user?.id || '');
   const giftsQuery = useGifts();
@@ -2904,7 +2905,13 @@ function GiftShopPage() {
     {selectedGift && <div className="gift-purchase-backdrop" role="presentation" onPointerDown={event => {
       if (event.target === event.currentTarget) setSelectedGift(null);
     }}>
-      <section className="gift-purchase-screen" role="dialog" aria-modal="true" aria-label={`Покупка подарка ${selectedGift.title}`}>
+      <section
+        className="gift-purchase-screen"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Покупка подарка ${selectedGift.title}`}
+        style={{ background: chatWallpaperOptions.find(option => option.value === preferences.chatWallpaper)?.previewBackground }}
+      >
         <header className="gift-purchase-header"><h1>Подарок себе</h1></header>
         <main className="gift-purchase-content">
           <article className="gift-purchase-card">
