@@ -71,17 +71,13 @@ function useDismissOnOutside<T extends HTMLElement>(open: boolean, onDismiss: ()
 }
 
 const wallpaperArtwork: Record<ChatWallpaper, string> = {
-  default: new URL('./assets/chat-wallpapers/winter.svg', import.meta.url).href,
-  blue: new URL('./assets/chat-wallpapers/flowers.svg', import.meta.url).href,
-  green: new URL('./assets/chat-wallpapers/night.svg', import.meta.url).href,
-  warm: new URL('./assets/chat-wallpapers/doodles.svg', import.meta.url).href,
+  forest: new URL('./assets/chat-wallpapers/forest-light.svg', import.meta.url).href,
+  space: new URL('./assets/chat-wallpapers/space-light.svg', import.meta.url).href,
 };
 const welcomeArtwork = new URL('./assets/chick.png', import.meta.url).href;
 const chatWallpaperOptions: { value: ChatWallpaper; label: string; background: string; previewBackground: string }[] = [
-  { value: 'default', label: 'Лес', background: `linear-gradient(145deg, rgba(220,234,248,.68), rgba(225,238,233,.68)), url("${wallpaperArtwork.default}")`, previewBackground: `linear-gradient(145deg, rgba(220,234,248,.14), rgba(225,238,233,.14)), url("${wallpaperArtwork.default}")` },
-  { value: 'blue', label: 'Цветы', background: `linear-gradient(145deg, rgba(191,220,244,.68), rgba(200,216,242,.68)), url("${wallpaperArtwork.blue}")`, previewBackground: `linear-gradient(145deg, rgba(191,220,244,.14), rgba(200,216,242,.14)), url("${wallpaperArtwork.blue}")` },
-  { value: 'green', label: 'Ночь', background: `linear-gradient(145deg, rgba(197,232,216,.68), rgba(196,227,231,.68)), url("${wallpaperArtwork.green}")`, previewBackground: `linear-gradient(145deg, rgba(197,232,216,.14), rgba(196,227,231,.14)), url("${wallpaperArtwork.green}")` },
-  { value: 'warm', label: 'Узоры', background: `linear-gradient(145deg, rgba(241,216,198,.68), rgba(232,212,232,.68)), url("${wallpaperArtwork.warm}")`, previewBackground: `linear-gradient(145deg, rgba(241,216,198,.14), rgba(232,212,232,.14)), url("${wallpaperArtwork.warm}")` },
+  { value: 'forest', label: 'Лесные звери', background: `url("${wallpaperArtwork.forest}")`, previewBackground: `url("${wallpaperArtwork.forest}")` },
+  { value: 'space', label: 'Космос', background: `url("${wallpaperArtwork.space}")`, previewBackground: `url("${wallpaperArtwork.space}")` },
 ];
 const chatAccentOptions: { value: ChatAccent; label: string; background: string }[] = [
   { value: 'blue', label: 'Синий', background: 'linear-gradient(145deg, #55adf8, #2580d8)' },
@@ -97,10 +93,8 @@ const chatNameColorOptions: { value: ChatNameColor; label: string; color: string
   { value: 'rose', label: 'Розовый', color: '#d66082' },
 ];
 const chatWallpaperBackgrounds: Record<ChatWallpaper, string> = {
-  default: chatWallpaperOptions[0].background,
-  blue: chatWallpaperOptions[1].background,
-  green: chatWallpaperOptions[2].background,
-  warm: chatWallpaperOptions[3].background,
+  forest: chatWallpaperOptions[0].background,
+  space: chatWallpaperOptions[1].background,
 };
 const chatAccentBackgrounds: Record<ChatAccent, string> = {
   blue: 'linear-gradient(145deg, #55adf8, #2580d8)',
@@ -809,7 +803,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
       isError: chatsQuery.isError,
       refetch: () => { void chatsQuery.refetch(); },
     }}>
-    <div className={`workspace ${inConversation ? 'workspace--chat-open' : ''}`} style={{
+    <div className={`workspace ${inConversation ? 'workspace--chat-open' : ''}`} data-chat-wallpaper={preferences.chatWallpaper} style={{
       '--chat-message-size': `${preferences.chatMessageSize}px`,
       '--chat-wallpaper': chatWallpaperBackgrounds[preferences.chatWallpaper],
       '--chat-outgoing-bubble': chatAccentBackgrounds[preferences.chatAccent],
@@ -2915,6 +2909,7 @@ function GiftShopPage() {
         <main className="gift-purchase-content">
           <div
             className="gift-purchase-wallpaper-area"
+            data-chat-wallpaper={preferences.chatWallpaper}
             style={{ background: chatWallpaperOptions.find(option => option.value === preferences.chatWallpaper)?.previewBackground }}
           >
             <article className="gift-purchase-card">
@@ -3767,6 +3762,7 @@ function SettingsPage() {
         content = <>
           <section
             className="mono-chat-preview"
+            data-chat-wallpaper={preferences.chatWallpaper}
             aria-label="Предпросмотр переписки"
             style={{ background: chatWallpaperOptions.find(option => option.value === preferences.chatWallpaper)?.previewBackground }}
           >
@@ -3812,7 +3808,7 @@ function SettingsPage() {
                   onClick={() => updatePreference('chatWallpaper', option.value)}
                   data-testid={`chat-wallpaper-${option.value}`}
                 >
-                  <span className="mono-settings-wallpaper-swatch" style={{ background: option.previewBackground }} aria-hidden="true"/>
+                  <span className="mono-settings-wallpaper-swatch" data-chat-wallpaper={option.value} style={{ background: option.previewBackground }} aria-hidden="true"/>
                   <span>{option.label}</span>
                 </button>)}
               </div>

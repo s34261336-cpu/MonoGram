@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 0 360 300" fill="none">
+  <defs>
+    <g id="planet" stroke="#c0cee2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 25c6-8 30-13 45-6s-3 18-20 19S0 32 3 25Z" fill="none"/>
+      <circle cx="25" cy="24" r="14" fill="#536784"/>
+      <path d="M13 20c6 3 15 4 24 1M17 31c4 2 10 2 15 0" opacity=".8"/>
+    </g>
+    <g id="rocket" stroke="#c0cee2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#a9b7ca" d="M23 4C14 11 10 23 12 34l10 10c11 2 23-2 30-11-3-13-15-26-29-29Z"/>
+      <path fill="#c47768" d="m13 30-9 5-2 13 14-5m18 2-1 10 12 1 4-14"/>
+      <circle cx="31" cy="22" r="5" fill="#526f8a"/>
+      <path fill="#e9b56e" d="M12 36c-7 4-8 9-8 13 5-1 10-4 13-9Z"/>
+      <path d="m18 36 9 9"/>
+    </g>
+    <g id="star" fill="#f0c879"><path d="m8 0 2.2 5.8L16 8l-5.8 2.2L8 16l-2.2-5.8L0 8l5.8-2.2L8 0Z"/></g>
+    <g id="spark" stroke="#c2cde0" stroke-width="1.7" stroke-linecap="round">
+      <path d="M8 0v16M0 8h16M2.3 2.3l11.4 11.4m0-11.4L2.3 13.7"/>
+    </g>
+    <g id="small-planet" stroke="#c2cde0" stroke-width="1.7">
+      <circle cx="12" cy="12" r="9" fill="#74658c"/>
+      <path d="M4 10c5 3 11 3 16 0M8 19c2-3 6-5 10-5" fill="none"/>
+    </g>
+  </defs>
+  <use href="#planet" x="20" y="19" width="48" height="42"/>
+  <use href="#star" x="133" y="22" width="12" height="12"/>
+  <use href="#rocket" x="242" y="14" width="44" height="46" transform="rotate(12 264 37)"/>
+  <use href="#spark" x="326" y="46" width="15" height="15"/>
+  <use href="#small-planet" x="77" y="101" width="29" height="29"/>
+  <use href="#star" x="184" y="103" width="10" height="10"/>
+  <use href="#planet" x="268" y="96" width="43" height="38" transform="rotate(-14 289 115)"/>
+  <use href="#spark" x="24" y="177" width="15" height="15"/>
+  <use href="#rocket" x="126" y="174" width="42" height="44" transform="rotate(-18 147 196)"/>
+  <use href="#star" x="220" y="205" width="12" height="12"/>
+  <use href="#small-planet" x="302" y="194" width="29" height="29"/>
+  <use href="#planet" x="38" y="250" width="38" height="34" transform="rotate(14 57 267)"/>
+  <use href="#spark" x="248" y="264" width="13" height="13"/>
+</svg>

@@ -14,7 +14,7 @@ export type UserPreferences = {
   theme: 'system' | 'light' | 'dark';
 };
 
-export type ChatWallpaper = 'default' | 'blue' | 'green' | 'warm';
+export type ChatWallpaper = 'forest' | 'space';
 export type ChatAccent = 'blue' | 'violet' | 'green' | 'amber';
 export type ChatNameColor = 'default' | 'blue' | 'violet' | 'green' | 'rose';
 export type UserPreferenceKey = keyof UserPreferences;
@@ -27,7 +27,7 @@ const defaults: UserPreferences = {
   desktopNotifications: false,
   showNotificationText: true,
   chatMessageSize: 16,
-  chatWallpaper: 'default',
+  chatWallpaper: 'forest',
   chatAccent: 'blue',
   chatNameColor: 'default',
   theme: 'system',
@@ -35,7 +35,7 @@ const defaults: UserPreferences = {
 
 const eventName = 'monogram:user-preferences-changed';
 const storageKey = (userId: string) => `monogram:user-preferences:${userId}`;
-const chatWallpapers: ChatWallpaper[] = ['default', 'blue', 'green', 'warm'];
+const chatWallpapers: ChatWallpaper[] = ['forest', 'space'];
 const chatAccents: ChatAccent[] = ['blue', 'violet', 'green', 'amber'];
 const chatNameColors: ChatNameColor[] = ['default', 'blue', 'violet', 'green', 'rose'];
 

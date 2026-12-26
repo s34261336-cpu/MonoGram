@@ -3758,3 +3758,61 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
     display: none !important;
   }
 }
+
+.workspace[data-chat-wallpaper="forest"] .chat-stage,
+.mono-chat-preview[data-chat-wallpaper="forest"],
+.mono-settings-wallpaper-swatch[data-chat-wallpaper="forest"],
+.gift-purchase-wallpaper-area[data-chat-wallpaper="forest"] {
+  background-color: #edf1e8 !important;
+  background-image: url("./assets/chat-wallpapers/forest-light.svg") !important;
+  background-size: 360px 300px !important;
+  background-position: 0 0 !important;
+  background-repeat: repeat !important;
+  background-blend-mode: normal !important;
+}
+
+.workspace[data-chat-wallpaper="space"] .chat-stage,
+.mono-chat-preview[data-chat-wallpaper="space"],
+.mono-settings-wallpaper-swatch[data-chat-wallpaper="space"],
+.gift-purchase-wallpaper-area[data-chat-wallpaper="space"] {
+  background-color: #edf0f6 !important;
+  background-image: url("./assets/chat-wallpapers/space-light.svg") !important;
+  background-size: 360px 300px !important;
+  background-position: 0 0 !important;
+  background-repeat: repeat !important;
+  background-blend-mode: normal !important;
+}
+
+:root[data-theme="dark"] .workspace[data-chat-wallpaper="forest"] .chat-stage,
+:root[data-theme="dark"] .mono-chat-preview[data-chat-wallpaper="forest"],
+:root[data-theme="dark"] .mono-settings-wallpaper-swatch[data-chat-wallpaper="forest"],
+:root[data-theme="dark"] .gift-purchase-wallpaper-area[data-chat-wallpaper="forest"] {
+  background-color: #17231e !important;
+  background-image: url("./assets/chat-wallpapers/forest-dark.svg") !important;
+}
+
+:root[data-theme="dark"] .workspace[data-chat-wallpaper="space"] .chat-stage,
+:root[data-theme="dark"] .mono-chat-preview[data-chat-wallpaper="space"],
+:root[data-theme="dark"] .mono-settings-wallpaper-swatch[data-chat-wallpaper="space"],
+:root[data-theme="dark"] .gift-purchase-wallpaper-area[data-chat-wallpaper="space"] {
+  background-color: #171e2b !important;
+  background-image: url("./assets/chat-wallpapers/space-dark.svg") !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .workspace[data-chat-wallpaper="forest"] .chat-stage,
+  :root:not([data-theme="light"]) .mono-chat-preview[data-chat-wallpaper="forest"],
+  :root:not([data-theme="light"]) .mono-settings-wallpaper-swatch[data-chat-wallpaper="forest"],
+  :root:not([data-theme="light"]) .gift-purchase-wallpaper-area[data-chat-wallpaper="forest"] {
+    background-color: #17231e !important;
+    background-image: url("./assets/chat-wallpapers/forest-dark.svg") !important;
+  }
+
+  :root:not([data-theme="light"]) .workspace[data-chat-wallpaper="space"] .chat-stage,
+  :root:not([data-theme="light"]) .mono-chat-preview[data-chat-wallpaper="space"],
+  :root:not([data-theme="light"]) .mono-settings-wallpaper-swatch[data-chat-wallpaper="space"],
+  :root:not([data-theme="light"]) .gift-purchase-wallpaper-area[data-chat-wallpaper="space"] {
+    background-color: #171e2b !important;
+    background-image: url("./assets/chat-wallpapers/space-dark.svg") !important;
+  }
+}
