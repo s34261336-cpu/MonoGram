@@ -965,7 +965,7 @@
   .gift-purchase-card {
     grid-row: 1;
     width: calc(74% - 24px);
-    height: var(--gift-purchase-card-height);
+    height: max(220px, calc(var(--gift-purchase-card-height) - 16px));
     min-height: 0;
     max-height: none;
     margin: 0;
