@@ -37,6 +37,19 @@ create table if not exists public.gift_inventory (
   created_at timestamptz not null default now()
 );
 
+insert into public.gifts (id, title, price, kind, asset_url, asset_type)
+values
+  ('10000000-0000-4000-8000-000000000001', 'Торт', 50, 'regular', '/gifts/cake.svg', 'image'),
+  ('10000000-0000-4000-8000-000000000002', 'Цветы', 75, 'regular', '/gifts/flowers.svg', 'image'),
+  ('10000000-0000-4000-8000-000000000003', 'Мишка', 50, 'regular', '/gifts/bear.svg', 'image')
+on conflict (id) do update set
+  title = excluded.title,
+  price = excluded.price,
+  kind = excluded.kind,
+  asset_url = excluded.asset_url,
+  asset_type = excluded.asset_type,
+  updated_at = now();
+
 create index if not exists gift_inventory_owner_idx
   on public.gift_inventory(owner_id, acquired_at desc);
 create unique index if not exists gift_inventory_collectible_owner_idx

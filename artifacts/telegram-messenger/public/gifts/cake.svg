@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs>
+    <linearGradient id="cake" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ddd"/></linearGradient>
+    <linearGradient id="icing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8c5ce"/><stop offset="1" stop-color="#b91f55"/></linearGradient>
+  </defs>
+  <ellipse cx="160" cy="274" rx="116" ry="18" fill="#000" opacity=".16"/>
+  <rect x="62" y="176" width="196" height="94" rx="36" fill="url(#cake)" stroke="#b8b8b8" stroke-width="5"/>
+  <rect x="62" y="176" width="196" height="42" rx="22" fill="url(#icing)" stroke="#a91148" stroke-width="5"/>
+  <circle cx="160" cy="176" r="18" fill="#c8175a"/>
+  <g fill="#fff" stroke="#a8a8a8" stroke-width="4">
+    <rect x="95" y="126" width="34" height="74" rx="12"/>
+    <rect x="143" y="126" width="34" height="74" rx="12"/>
+    <rect x="191" y="126" width="34" height="74" rx="12"/>
+  </g>
+  <g fill="#ffd500" stroke="#ef9a00" stroke-width="3">
+    <path d="M112 124c-18-22 14-40 0-58-5 18 28 17 0 58z"/>
+    <path d="M160 124c-18-22 14-40 0-58-5 18 28 17 0 58z"/>
+    <path d="M208 124c-18-22 14-40 0-58-5 18 28 17 0 58z"/>
+  </g>
+</svg>

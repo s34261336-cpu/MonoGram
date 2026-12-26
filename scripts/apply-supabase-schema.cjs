@@ -21,8 +21,13 @@ async function main() {
       path.resolve(__dirname, "../supabase/schema.sql"),
       "utf8",
     );
+    const gifts = fs.readFileSync(
+      path.resolve(__dirname, "../supabase/gifts.sql"),
+      "utf8",
+    );
     await client.query("begin");
     await client.query(schema);
+    await client.query(gifts);
     await client.query("commit");
     console.info("Supabase schema migration applied.");
   } catch (error) {
