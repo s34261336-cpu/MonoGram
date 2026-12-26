@@ -659,42 +659,6 @@
   height: 180px;
 }
 
-.gift-view-purchase {
-  width: 100%;
-  display: grid;
-  justify-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 9px 14px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, .10);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
-}
-
-.gift-view-purchase > span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.gift-view-purchase b {
-  color: #fff;
-  font-size: 16px;
-}
-
-.gift-view-purchase time {
-  color: rgba(255, 255, 255, .72);
-  font-size: 12px;
-  font-weight: 400;
-}
-
 .gift-view-sheet h2 {
   margin: 0;
   font-size: 23px;
@@ -775,40 +739,12 @@
   padding: 18px 0 22px;
 }
 
-.gift-purchase-summary {
-  width: 100%;
-  min-height: 96px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 22px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  border-radius: 20px;
-  background: rgba(18, 20, 21, .56);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 12px 28px rgba(0, 0, 0, .14);
-  font-size: 24px;
-  font-weight: 600;
-}
-
-.gift-purchase-summary b {
-  font-size: 24px;
-}
-
-.gift-purchase-summary time {
-  margin-left: 14px;
-  color: rgba(255, 255, 255, .72);
-  font-size: 18px;
-  font-weight: 400;
-}
-
 .gift-purchase-card {
   width: min(78%, 520px);
   min-height: 360px;
   margin: 24px 0 20px;
   display: grid;
-  grid-template-rows: 1fr auto auto;
+  grid-template-rows: 1fr auto auto 44px;
   justify-items: center;
   align-items: end;
   padding: 24px 28px 18px;
@@ -835,6 +771,16 @@
 .gift-purchase-card p {
   margin: 8px 0 0;
   font-size: 20px;
+}
+
+.gift-purchase-card__view {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 600;
 }
 
 .gift-purchase-composer {
@@ -965,8 +911,8 @@
 
   .gift-purchase-screen {
     width: 100%;
-    height: 92dvh;
-    max-height: 92dvh;
+    height: 88dvh;
+    max-height: 88dvh;
     overflow: hidden;
     border-right: 0;
     border-bottom: 0;
@@ -975,20 +921,18 @@
   }
 
   .gift-purchase-header {
-    height: 56px;
+    height: 54px;
     padding: calc(env(safe-area-inset-top, 0px) + 8px) 24px 8px;
     border-radius: 31px 31px 0 0;
   }
 
   .gift-purchase-header h1 { font-size: 30px; }
-  .gift-purchase-content { width: calc(100% - 24px); height: calc(92dvh - 56px); justify-content: space-between; gap: 8px; padding: 10px 0 8px; }
-  .gift-purchase-summary { min-height: 58px; padding: 8px 12px; border-radius: 18px; font-size: 18px; }
-  .gift-purchase-summary b { font-size: 18px; }
-  .gift-purchase-summary time { margin-left: 8px; font-size: 14px; }
-  .gift-purchase-card { width: calc(100% - 48px); min-height: 0; height: min(42dvh, 270px); margin: 0; padding: 14px 18px 12px; border-radius: 28px; }
-  .gift-purchase-card__asset { width: min(42%, 150px); height: min(42%, 150px); }
-  .gift-purchase-card h2 { font-size: 21px; }
-  .gift-purchase-card p { margin: 4px 0 0; font-size: 16px; }
+  .gift-purchase-content { width: calc(100% - 24px); height: calc(88dvh - 54px); justify-content: space-between; gap: 8px; padding: 10px 0 8px; }
+  .gift-purchase-card { width: 68%; min-height: 0; height: min(36dvh, 305px); margin: 0; padding: 12px 18px 8px; grid-template-rows: 1fr auto auto 44px; border-radius: 28px; }
+  .gift-purchase-card__asset { width: min(38%, 118px); height: min(38%, 118px); }
+  .gift-purchase-card h2 { font-size: 20px; }
+  .gift-purchase-card p { margin: 4px 0 0; font-size: 15px; }
+  .gift-purchase-card__view { min-height: 44px; font-size: 22px; }
   .gift-purchase-composer { min-height: 58px; flex: 0 0 58px; padding: 6px 8px 6px 18px; font-size: 16px; }
   .gift-purchase-composer button { width: 46px; height: 46px; font-size: 30px; }
   .gift-purchase-privacy { min-height: 0; height: 96px; margin-top: 0; padding: 14px 18px 12px; }

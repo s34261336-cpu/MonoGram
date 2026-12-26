@@ -1650,10 +1650,6 @@ function ChatWorkspace() {
     }}>
       <section className="gift-view-sheet" role="dialog" aria-modal="true" aria-label="Сохранённый подарок">
         <GiftAsset gift={giftView}/>
-        <div className="gift-view-purchase">
-          <span>Вы купили подарок стоимостью</span>
-          <span><b>{giftView.price} звёзд</b><time>{clock(giftView.acquiredAt)}</time></span>
-        </div>
         <h2>Сохранённый подарок</h2>
         <span>{formatDistanceToNow(new Date(giftView.acquiredAt), { addSuffix: true, locale: ru })} · {giftView.price} звёзд</span>
         <p>Подарок виден в профиле. <button type="button" onClick={() => {
@@ -2911,14 +2907,11 @@ function GiftShopPage() {
       <section className="gift-purchase-screen" role="dialog" aria-modal="true" aria-label={`Покупка подарка ${selectedGift.title}`}>
         <header className="gift-purchase-header"><h1>Подарок себе</h1></header>
         <main className="gift-purchase-content">
-          <div className="gift-purchase-summary">
-        <span>Вы купили подарок стоимостью</span>
-        <span><b>{selectedGift.price} звёзд</b><time>03:00</time></span>
-          </div>
           <article className="gift-purchase-card">
             <GiftAsset gift={selectedGift} className="gift-purchase-card__asset"/>
             <h2>Сохранённый подарок</h2>
             <p>Подарок можно добавить в профиль.</p>
+            <button type="button" className="gift-purchase-card__view" onClick={() => setSelectedGift(null)}>Посмотреть</button>
           </article>
           <div className="gift-purchase-composer" aria-label="Ваше сообщение">
             <span>Ваше сообщение</span>
