@@ -947,6 +947,16 @@
     padding: 12px 16px calc(6px + env(safe-area-inset-bottom, 0px));
   }
 
+  .gift-purchase-wallpaper-area {
+    width: calc(100% + 32px);
+    height: 100%;
+    margin: 0 -16px;
+    display: grid;
+    place-items: center;
+    background-position: center;
+    background-size: cover;
+  }
+
   .gift-purchase-card {
     width: 74%;
     height: min(38dvh, 300px);
