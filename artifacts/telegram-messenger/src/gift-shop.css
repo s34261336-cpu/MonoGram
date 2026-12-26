@@ -724,23 +724,36 @@
   position: fixed;
   z-index: 210;
   inset: 0;
-  overflow-y: auto;
-  background:
-    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, .06), transparent 34%),
-    linear-gradient(145deg, #62625f 0%, #343536 48%, #242628 100%);
+  display: grid;
+  align-items: end;
+  padding: 12px;
+  background: rgba(10, 16, 24, .42);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   animation: fade-in .2s ease;
 }
 
 .gift-purchase-screen {
-  min-height: 100dvh;
+  width: min(100%, 780px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  justify-self: center;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 36px 36px 18px 18px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, .06), transparent 34%),
+    linear-gradient(145deg, #62625f 0%, #343536 48%, #242628 100%);
   color: #fff;
+  box-shadow: var(--glass-edge), 0 24px 70px rgba(0, 0, 0, .38);
+  animation: gift-sheet-in .24s cubic-bezier(.2,.8,.25,1);
 }
 
 .gift-purchase-header {
-  height: 160px;
+  height: 112px;
   display: flex;
   align-items: center;
-  padding: calc(env(safe-area-inset-top, 0px) + 24px) 64px 20px;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 40px 16px;
+  border-radius: 35px 35px 0 0;
   background: rgba(31, 45, 58, .94);
   border-bottom: 1px solid rgba(255, 255, 255, .12);
   box-shadow: 0 8px 28px rgba(0, 0, 0, .24);
@@ -748,53 +761,52 @@
 
 .gift-purchase-header h1 {
   margin: 0;
-  font-size: 64px;
+  font-size: 44px;
   line-height: 1;
   letter-spacing: -0.04em;
 }
 
 .gift-purchase-content {
-  width: min(78%, 780px);
-  min-height: calc(100dvh - 160px);
+  width: min(92%, 700px);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px 0 30px;
+  padding: 18px 0 22px;
 }
 
 .gift-purchase-summary {
   width: 100%;
-  min-height: 128px;
+  min-height: 96px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 24px;
+  padding: 14px 22px;
   border: 1px solid rgba(255, 255, 255, .18);
-  border-radius: 24px;
+  border-radius: 20px;
   background: rgba(18, 20, 21, .56);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 12px 28px rgba(0, 0, 0, .14);
-  font-size: 38px;
+  font-size: 24px;
   font-weight: 600;
 }
 
 .gift-purchase-summary b {
-  font-size: 38px;
+  font-size: 24px;
 }
 
 .gift-purchase-card {
-  width: 74%;
-  min-height: 560px;
-  margin: 42px 0 34px;
+  width: min(78%, 520px);
+  min-height: 360px;
+  margin: 24px 0 20px;
   display: grid;
   grid-template-rows: 1fr auto auto;
   justify-items: center;
   align-items: end;
-  padding: 40px 38px 28px;
+  padding: 24px 28px 18px;
   border: 1px solid rgba(255, 255, 255, .12);
-  border-radius: 44px;
+  border-radius: 32px;
   background: rgba(24, 24, 23, .38);
   text-align: center;
   -webkit-backdrop-filter: blur(24px) saturate(150%);
@@ -803,28 +815,28 @@
 }
 
 .gift-purchase-card__asset {
-  width: 300px;
-  height: 300px;
+  width: 190px;
+  height: 190px;
   align-self: center;
 }
 
 .gift-purchase-card h2 {
   margin: 0;
-  font-size: 44px;
+  font-size: 28px;
 }
 
 .gift-purchase-card p {
-  margin: 14px 0 0;
-  font-size: 34px;
+  margin: 8px 0 0;
+  font-size: 20px;
 }
 
 .gift-purchase-composer {
   width: 100%;
-  min-height: 112px;
+  min-height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 24px 10px 44px;
+  padding: 7px 12px 7px 28px;
   border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 999px;
   background: rgba(18, 23, 27, .82);
@@ -832,27 +844,27 @@
   -webkit-backdrop-filter: blur(24px) saturate(170%);
   backdrop-filter: blur(24px) saturate(170%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 14px 34px rgba(0, 0, 0, .24);
-  font-size: 38px;
+  font-size: 20px;
 }
 
 .gift-purchase-composer button {
-  width: 74px;
-  height: 74px;
+  width: 58px;
+  height: 58px;
   display: grid;
   place-items: center;
   border: 0;
   border-radius: 50%;
   background: #0e1113;
   color: rgba(200, 207, 214, .58);
-  font-size: 52px;
+  font-size: 38px;
   line-height: 1;
 }
 
 .gift-purchase-privacy {
   width: 100%;
-  min-height: 190px;
-  margin-top: 28px;
-  padding: 34px 38px 28px;
+  min-height: 128px;
+  margin-top: 18px;
+  padding: 20px 24px 18px;
   border: 1px solid rgba(255, 255, 255, .10);
   background: rgba(29, 32, 35, .88);
 }
@@ -861,13 +873,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 44px;
+  font-size: 26px;
   line-height: 1.1;
 }
 
 .gift-purchase-privacy__switch {
-  width: 112px;
-  height: 58px;
+  width: 82px;
+  height: 44px;
   display: flex;
   align-items: center;
   padding: 7px;
@@ -877,8 +889,8 @@
 }
 
 .gift-purchase-privacy__switch span {
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: #f7f9fb;
   box-shadow: 0 3px 10px rgba(0, 0, 0, .24);
@@ -890,14 +902,14 @@
 }
 
 .gift-purchase-privacy__switch.is-on span {
-  transform: translateX(54px);
+  transform: translateX(38px);
 }
 
 .gift-purchase-privacy p {
   max-width: 92%;
-  margin: 26px 0 0;
+  margin: 16px 0 0;
   color: rgba(212, 220, 228, .44);
-  font-size: 34px;
+  font-size: 18px;
   line-height: 1.25;
 }
 
@@ -909,7 +921,7 @@
 
 .gift-purchase-buy {
   width: 100%;
-  min-height: 112px;
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -920,7 +932,7 @@
   background: linear-gradient(135deg, #58aaf0, #2f80d4);
   color: #fff;
   box-shadow: 0 14px 34px rgba(30, 119, 202, .28), inset 0 1px 0 rgba(255, 255, 255, .22);
-  font-size: 48px;
+  font-size: 30px;
   font-weight: 700;
 }
 
@@ -940,29 +952,43 @@
 }
 
 @media (max-width: 520px) {
-  .gift-purchase-header {
-    height: 112px;
-    padding: calc(env(safe-area-inset-top, 0px) + 20px) 30px 18px;
+  .gift-purchase-backdrop {
+    padding: 0;
   }
 
-  .gift-purchase-header h1 { font-size: 38px; }
-  .gift-purchase-content { width: calc(100% - 24px); min-height: calc(100dvh - 112px); padding: 22px 0 24px; }
-  .gift-purchase-summary { min-height: 112px; padding: 14px 18px; border-radius: 22px; font-size: 24px; }
-  .gift-purchase-summary b { font-size: 24px; }
-  .gift-purchase-card { width: calc(100% - 48px); min-height: 560px; margin: 36px 0 30px; padding: 34px 24px 22px; border-radius: 38px; }
-  .gift-purchase-card__asset { width: 210px; height: 210px; }
+  .gift-purchase-screen {
+    width: 100%;
+    max-height: 92dvh;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 32px 32px 0 0;
+  }
+
+  .gift-purchase-header {
+    height: 96px;
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) 24px 14px;
+    border-radius: 31px 31px 0 0;
+  }
+
+  .gift-purchase-header h1 { font-size: 34px; }
+  .gift-purchase-content { width: calc(100% - 24px); padding: 14px 0 16px; }
+  .gift-purchase-summary { min-height: 82px; padding: 12px 16px; border-radius: 18px; font-size: 21px; }
+  .gift-purchase-summary b { font-size: 21px; }
+  .gift-purchase-card { width: calc(100% - 36px); min-height: 360px; margin: 22px 0 18px; padding: 18px 20px 16px; border-radius: 30px; }
+  .gift-purchase-card__asset { width: 180px; height: 180px; }
   .gift-purchase-card h2 { font-size: 28px; }
-  .gift-purchase-card p { margin: 12px 0 18px; font-size: 22px; }
-  .gift-purchase-composer { min-height: 84px; padding: 8px 12px 8px 30px; font-size: 24px; }
-  .gift-purchase-composer button { width: 64px; height: 64px; }
-  .gift-purchase-privacy { min-height: 200px; padding: 32px 32px 26px; }
-  .gift-purchase-privacy__heading { font-size: 30px; }
-  .gift-purchase-privacy__switch { width: 90px; height: 52px; }
-  .gift-purchase-privacy__switch span { width: 38px; height: 38px; }
+  .gift-purchase-card p { margin: 8px 0 0; font-size: 20px; }
+  .gift-purchase-composer { min-height: 72px; padding: 7px 10px 7px 22px; font-size: 20px; }
+  .gift-purchase-composer button { width: 58px; height: 58px; }
+  .gift-purchase-privacy { min-height: 128px; padding: 18px 20px 16px; }
+  .gift-purchase-privacy__heading { font-size: 24px; }
+  .gift-purchase-privacy__switch { width: 82px; height: 44px; }
+  .gift-purchase-privacy__switch span { width: 32px; height: 32px; }
   .gift-purchase-privacy__switch.is-on span { transform: translateX(38px); }
-  .gift-purchase-privacy p { max-width: 100%; font-size: 22px; }
-  .gift-purchase-buy { min-height: 112px; font-size: 30px; }
-  .gift-purchase-buy svg { width: 34px; height: 34px; }
+  .gift-purchase-privacy p { max-width: 100%; font-size: 18px; }
+  .gift-purchase-buy { min-height: 76px; font-size: 26px; }
+  .gift-purchase-buy svg { width: 30px; height: 30px; }
 }
 
 .message-row.mine .message-bubble--gift {
