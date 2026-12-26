@@ -911,130 +911,135 @@
 
   .gift-purchase-screen {
     width: 100%;
-    height: 100dvh;
-    max-height: 100dvh;
-    overflow-y: hidden;
+    height: 92dvh;
+    max-height: 92dvh;
+    overflow: hidden;
     border: 0;
-    border-radius: 0;
+    border-radius: 32px 32px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, .12);
     background:
       linear-gradient(180deg, rgba(20, 24, 27, .08), rgba(20, 24, 27, .28)),
       linear-gradient(145deg, #62625f 0%, #343536 48%, #242628 100%);
   }
 
   .gift-purchase-header {
-    height: 8dvh;
-    min-height: 0;
-    max-height: 156px;
-    padding: calc(env(safe-area-inset-top, 0px) + 16px) 40px 12px;
-    border-radius: 0;
+    height: 96px;
+    min-height: 96px;
+    max-height: none;
+    padding: calc(env(safe-area-inset-top, 0px) + 12px) 24px 12px;
+    border-radius: 31px 31px 0 0;
   }
 
   .gift-purchase-header h1 {
-    font-size: clamp(38px, 5.6dvw, 60px);
+    font-size: 34px;
   }
 
   .gift-purchase-content {
     width: 100%;
-    height: 92dvh;
-    justify-content: flex-start;
-    gap: 0;
-    padding: 0;
+    height: auto;
+    min-height: calc(92dvh - 96px);
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 14px;
+    padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px));
   }
 
   .gift-purchase-card {
-    width: 63%;
-    height: 37dvh;
-    min-height: 0;
-    max-height: 720px;
-    margin: 13dvh auto 0;
-    padding: 26px 28px 20px;
-    grid-template-rows: 1fr auto auto 62px;
-    border-radius: 42px;
+    width: calc(100% - 48px);
+    height: min(38dvh, 560px);
+    min-height: 280px;
+    max-height: none;
+    margin: 0;
+    padding: 16px 20px 12px;
+    grid-template-rows: minmax(0, 1fr) auto auto 44px;
+    border-radius: 30px;
   }
 
   .gift-purchase-card__asset {
-    width: clamp(110px, 26dvw, 280px);
-    height: clamp(110px, 26dvw, 280px);
+    width: min(42%, 220px);
+    height: min(100%, 220px);
   }
 
   .gift-purchase-card h2 {
-    font-size: clamp(22px, 4.1dvw, 44px);
+    margin-top: 4px;
+    font-size: 24px;
   }
 
   .gift-purchase-card p {
-    margin: 12px 0 0;
-    font-size: clamp(16px, 3.1dvw, 34px);
+    margin: 6px 0 0;
+    font-size: 16px;
+    line-height: 1.25;
   }
 
   .gift-purchase-card__view {
-    min-height: 62px;
-    font-size: clamp(26px, 4.7dvw, 50px);
+    min-height: 44px;
+    font-size: 22px;
   }
 
   .gift-purchase-composer {
-    width: calc(100% - 32px);
-    height: 6.1dvh;
-    min-height: 0;
-    max-height: 120px;
-    flex: 0 0 auto;
-    margin: 2.9dvh auto 0;
-    padding: 8px 16px 8px 38px;
-    font-size: clamp(24px, 3.4dvw, 38px);
+    width: 100%;
+    height: 72px;
+    min-height: 72px;
+    max-height: none;
+    margin: 0;
+    padding: 6px 8px 6px 22px;
+    font-size: 18px;
   }
 
   .gift-purchase-composer button {
-    width: clamp(58px, 7dvw, 76px);
-    height: clamp(58px, 7dvw, 76px);
-    font-size: clamp(38px, 4.8dvw, 52px);
+    width: 58px;
+    height: 58px;
+    font-size: 36px;
   }
 
   .gift-purchase-privacy {
     width: 100%;
-    height: 18.2dvh;
-    min-height: 0;
-    max-height: 356px;
-    margin: 1.6dvh 0 0;
-    padding: 34px 40px 26px;
+    height: auto;
+    min-height: 128px;
+    max-height: none;
+    margin: 0;
+    padding: 18px 20px 16px;
   }
 
   .gift-purchase-privacy__heading {
-    font-size: clamp(28px, 4dvw, 44px);
+    font-size: 20px;
   }
 
   .gift-purchase-privacy__switch {
-    width: clamp(82px, 10dvw, 112px);
-    height: clamp(44px, 5.4dvw, 58px);
-    padding: 7px;
+    width: 82px;
+    height: 44px;
+    padding: 6px;
   }
 
   .gift-purchase-privacy__switch span {
-    width: clamp(32px, 4dvw, 44px);
-    height: clamp(32px, 4dvw, 44px);
+    width: 32px;
+    height: 32px;
   }
 
   .gift-purchase-privacy__switch.is-on span {
-    transform: translateX(clamp(38px, 5dvw, 54px));
+    transform: translateX(38px);
   }
 
   .gift-purchase-privacy p {
     max-width: 92%;
-    margin-top: 24px;
-    font-size: clamp(22px, 3dvw, 34px);
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.35;
   }
 
   .gift-purchase-buy {
-    width: calc(100% - 32px);
-    height: 8.6dvh;
-    min-height: 0;
-    max-height: 168px;
-    flex: 0 0 auto;
-    margin: 0.4dvh auto 0;
-    font-size: clamp(30px, 4.3dvw, 48px);
+    width: 100%;
+    height: 72px;
+    min-height: 72px;
+    max-height: none;
+    margin: 0;
+    font-size: 22px;
   }
 
   .gift-purchase-buy svg {
-    width: clamp(32px, 3.7dvw, 40px);
-    height: clamp(32px, 3.7dvw, 40px);
+    width: 28px;
+    height: 28px;
   }
 }
 
