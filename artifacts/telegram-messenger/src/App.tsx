@@ -2912,8 +2912,8 @@ function GiftShopPage() {
         <header className="gift-purchase-header"><h1>Подарок себе</h1></header>
         <main className="gift-purchase-content">
           <div className="gift-purchase-summary">
-            <span>Подарок стоимостью</span>
-            <span><b>{selectedGift.price} звёзд</b></span>
+        <span>Вы купили подарок стоимостью</span>
+        <span><b>{selectedGift.price} звёзд</b><time>03:00</time></span>
           </div>
           <article className="gift-purchase-card">
             <GiftAsset gift={selectedGift} className="gift-purchase-card__asset"/>
