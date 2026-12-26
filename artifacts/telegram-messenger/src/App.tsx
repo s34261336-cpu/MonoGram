@@ -1648,19 +1648,52 @@ function ChatWorkspace() {
     {giftView && <div className="gift-view-backdrop" role="presentation" onPointerDown={event => {
       if (event.target === event.currentTarget) setGiftView(null);
     }}>
-      <section className="gift-view-sheet" role="dialog" aria-modal="true" aria-label="Сохранённый подарок">
-        <GiftAsset gift={giftView}/>
-        <div className="gift-view-purchase">
-          <span>Вы купили подарок стоимостью</span>
-          <span><b>{giftView.price} звёзд</b><time>{clock(giftView.acquiredAt)}</time></span>
-        </div>
-        <h2>Сохранённый подарок</h2>
-        <span>{formatDistanceToNow(new Date(giftView.acquiredAt), { addSuffix: true, locale: ru })} · {giftView.price} звёзд</span>
-        <p>Подарок виден в профиле. <button type="button" onClick={() => {
-          toggleGiftVisibility.mutate({ inventoryId: giftView.inventoryId, visible: !giftView.visibleInProfile });
-          setGiftView(current => current ? { ...current, visibleInProfile: !current.visibleInProfile } : null);
-        }}>{giftView.visibleInProfile ? 'Скрыть' : 'Показать'}</button></p>
-        <button type="button" className="primary-button" onClick={() => setGiftView(null)}>ОК</button>
+      <section className="gift-view-screen" role="dialog" aria-modal="true" aria-label="Подарок себе">
+        <header className="gift-view-header">
+          <h1>Подарок себе</h1>
+        </header>
+
+        <main className="gift-view-content">
+          <div className="gift-view-purchase">
+            <span>Вы купили подарок стоимостью</span>
+            <span><b>{giftView.price} звёзд</b><time>{clock(giftView.acquiredAt)}</time></span>
+          </div>
+
+          <article className="gift-view-card">
+            <GiftAsset gift={giftView} className="gift-view-card__asset"/>
+            <h2>Сохранённый подарок</h2>
+            <p>Подарок можно добавить в профиль.</p>
+            <button type="button" onClick={() => setGiftView(null)}>Посмотреть</button>
+          </article>
+
+          <div className="gift-view-composer" aria-label="Ваше сообщение">
+            <span>Ваше сообщение</span>
+            <button type="button" aria-label="Добавить смайлик"><span>☺</span></button>
+          </div>
+
+          <div className="gift-view-privacy">
+            <div className="gift-view-privacy__heading">
+              <span>Скрыть мое имя</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={!giftView.visibleInProfile}
+                className={`gift-view-privacy__switch ${!giftView.visibleInProfile ? 'is-on' : ''}`}
+                onClick={() => {
+                  toggleGiftVisibility.mutate({ inventoryId: giftView.inventoryId, visible: !giftView.visibleInProfile });
+                  setGiftView(current => current ? { ...current, visibleInProfile: !current.visibleInProfile } : null);
+                }}
+              ><span/></button>
+            </div>
+            <p>Вы можете скрыть своё имя и сообщение от всех, кто просматривает Ваш профиль.</p>
+          </div>
+
+          <button type="button" className="gift-view-buy" onClick={() => setGiftView(null)}>
+            <span>Купить подарок за</span>
+            <Star size={24} fill="currentColor"/>
+            <b>{giftView.price}</b>
+          </button>
+        </main>
       </section>
     </div>}
     {forwardTarget && typeof document !== 'undefined' && createPortal(
